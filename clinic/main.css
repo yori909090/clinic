@@ -1,0 +1,725 @@
+/* ========================================= */
+/* 1. CSS VARIABLES / ROOT                   */
+/* ========================================= */
+:root {
+    --main-gradient: radial-gradient(circle at center, #dbffc1, #6d9f8c);
+    --text-dark: #333;
+    --text-light: #ffffff;
+    --button-hover: #4CAF50;
+    --shadow-light: rgba(0, 0, 0, 0.8);
+    --shadow-medium: rgba(0, 0, 0, 0.1);
+    --card-bg: #fdfdfd;
+    --border-light: #C0C0C0;
+    --button-gradient: linear-gradient(180deg, #93da97, #00665b);
+}
+
+/* ========================================= */
+/* 2. GLOBAL / BASE STYLES                   */
+/* ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 93.75%;
+    /* Katumbas ng 15px / 16px */
+    height: 100vh;
+    width: 100%;
+}
+
+body {
+    /* Palitan ang Body selector sa CSS mo */
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+
+    /* Radial Gradient mo */
+    background: radial-gradient(circle at 0% 0%, #dbffc1 0%, #6d9f8c 100%);
+
+    /* NEW: ITO ANG SUSI! Ginagawang fixed ang background sa viewport */
+    background-attachment: fixed;
+
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ========================================= */
+/* 3. HEADER & NAVIGATION                    */
+/* ========================================= */
+
+/* Header Wrapper */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: radial-gradient(circle at center, #93da97 0%, #007c6c 100%);
+    padding: 10px 20px;
+    color: white;
+    box-shadow: 0 4px 8px var(--shadow-medium);
+    z-index: 1000;
+    transform: translateY(0);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;
+}
+
+.header-hidden {
+    transform: translateY(-100px);
+    box-shadow: none;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 50px;
+    margin-right: 10px;
+    border-radius: 50%;
+}
+
+.logo h1 {
+    font-size: 1.8em;
+    color: #e8ffd7;
+    font-weight: 700;
+    white-space: nowrap;
+    text-shadow: 0px 3px 6px rgba(0, 0, 0, 0.85);
+}
+
+/* Hamburger Menu */
+.hamburger-menu {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.hamburger-menu span {
+    height: 2px;
+    width: 25px;
+    background-color: white;
+    margin: 4px 0;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+/* NAV SIDEBAR (Final Version) */
+.nav-dropdown {
+    position: fixed;
+    top: 0;
+    height: 100vh;
+    z-index: 2000;
+    width: 300px;
+    background: rgba(49, 76, 54, 0.85);
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(8px);
+    right: -300px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.nav-dropdown.open {
+    transform: translateX(-300px);
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+}
+
+.nav-dropdown-inner {
+    padding: 2;
+    color: #f0f0f0;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.nav-dropdown-inner ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-dropdown-inner ul li {
+    margin: 0;
+    border-bottom: 3px solid white;
+}
+
+.nav-dropdown-inner ul li a {
+    display: block;
+    text-decoration: none;
+    color: #f0f0f0;
+    padding: 25px 30px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    transition: background 0.2s ease;
+}
+
+.nav-dropdown-inner ul li:first-child a {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    color: #ffffff;
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+.nav-dropdown-inner ul li:first-child a::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: white;
+    box-shadow: 0 -7px 0 white, 0 7px 0 white;
+}
+
+.nav-dropdown-inner ul li a:hover {
+    background: #007c6c;
+    color: #ffffff;
+}
+
+.nav-dropdown-inner ul li:first-child a:hover {
+    background: #3e5f44;
+    color: #ffffff;
+}
+
+.nav-dropdown-inner ul li:first-child a:hover::before {
+    background: white;
+    box-shadow: 0 -7px 0 white, 0 7px 0 white;
+}
+
+/* Footer (Inilipat dito dahil layout element) */
+footer {
+    /* NEW: Puting-puti ang background */
+    background-color: #ffffff;
+
+    /* NEW: Dark Green na kulay ang text (mababasa) */
+    color: #007c6c;
+    /* Dark Green, same as your primary header color */
+
+    text-align: center;
+    padding: 15px 0;
+
+    /* NEW: Alisin ang margin para hindi humiwalay sa content sa taas */
+    margin-top: 0;
+
+    /* NEW: Optional - magdagdag ng border sa taas para mas maging defined */
+    border-top: 5px solid #007c6c;
+}
+
+footer p {
+    font-size: 0.9em;
+}
+
+
+/* ========================================= */
+/* 4. MAJOR SECTIONS                         */
+/* ========================================= */
+
+/* Hero Section */
+.hero-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 150px 40px 4rem;
+}
+
+.hero-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.hero-section .text-content {
+    flex: 1;
+    max-width: 600px;
+}
+
+.hero-section h2 {
+    font-size: 3em;
+    margin-bottom: 20px;
+    font-weight: 700;
+    color: #ffffff;
+
+    /* PERMANENT LIFT EFFECT */
+    transform: translateY(-5px);
+    text-shadow: 0px 6px 15px rgba(0, 0, 0, 0.9);
+
+    /* OPTIONAL smooth load animation */
+    transition: none;
+}
+
+.hero-section p {
+    font-size: 1.1em;
+    margin-bottom: 30px;
+    line-height: 1.8;
+    color: #ffffff !important;
+    /* MAKE IT WHITE */
+    text-shadow: 0px 3px 6px rgba(0, 0, 0, 0.8);
+    /* optional para visible pa rin */
+    font-weight: 200;
+
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 30px;
+}
+
+.hero-section .image-content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 450px;
+    height: 350px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    padding: 10px;
+}
+
+.image-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 50%;
+    /* so it doesn’t take the whole screen */
+}
+
+.hero-section .image-content img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.image-content img {
+    width: 100%;
+    height: auto;
+    max-width: 450px;
+    /* adjust based on your layout */
+    border-radius: 10px;
+    /* optional - makes it look cleaner */
+    object-fit: cover;
+    /* prevents distortion */
+    display: block;
+}
+
+/* Scrollable Content / Services Section */
+.scrollable-content {
+    padding: 50px 30px;
+    padding-top: 50px;
+
+    /* ORIGINAL: background: transparent; */
+    /* NEW: Yellow background na babagay sa green/blue theme (Goldish Yellow) */
+    background: radial-gradient(circle at center, #FFDA7A 0%, #E0EFC4 100%);
+    /* Isang soft, goldish yellow */
+
+    position: relative;
+    z-index: 1;
+
+    /* NEW: TANGGALIN ANG CURVE/BORDER RADIUS */
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+
+    /* Optional: I-update ang box-shadow para mas bagay sa bagong kulay */
+    box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.services-grid-wrapper {
+    display: flex;
+    gap: 40px;
+}
+
+.services-text-column {
+    text-align: center;
+    padding: 0 40px;
+
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    /* Keep boxes */
+    gap: 20px;
+    /* spacing between boxes */
+    justify-content: flex-start;
+    margin-left: 0;
+    padding-right: 30px;
+}
+
+/* Service Card Components */
+.service-item {
+    /* Bawasan ang padding ng buong box (sa loob ng service-item) */
+    background-color: var(--card-bg);
+    /* Pinalitan ang 25px ng 15px/20px para lumiit ang espasyo */
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--border-light);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    text-decoration: none;
+    /* Para walang underline ang link */
+}
+
+.service-item:hover {
+    background-color: rgba(139, 228, 255, 0.209);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Image Container */
+.card-image-container {
+    height: 150px;
+    /* Taas ng picture */
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Image as Background (nagfi-fill sa container) */
+.card-image {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.5s ease;
+}
+
+/* Hover Effect sa Image */
+.service-item:hover .card-image {
+    transform: scale(1.05);
+    /* Zoom-in effect */
+}
+
+/* Text Content - Nagbibigay ng 'white border' (padding) */
+.card-text-content {
+    padding: 10px;
+    text-align: left;
+    flex-grow: 1;
+    /* Para ma-fill ang natitirang space */
+}
+
+/* Text inside the card */
+.card-text-content h4 {
+    color: var(--text-dark);
+    /* Gawing dark para readable */
+    margin-bottom: 5px;
+}
+
+.card-text-content p {
+    color: #666;
+    /* Mas light na grey para sa description */
+    font-size: 0.9em;
+}
+
+.service-item h4 {
+    font-size: 1.05em;
+    /* Binawasan mula 1.15em */
+    color: var(--primary-green);
+    margin-bottom: 5px;
+    /* Binawasan mula 10px */
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.service-item p {
+    /* In-adjust ang font size para hindi masyadong siksik */
+    font-size: 0.8em;
+    color: #555;
+    margin: 0;
+}
+
+
+/* Interactive 3D Section (Full Clinic) */
+.interactive-3d-section {
+    /* Gumamit ng card-bg o puting background para mag-break ang kulay */
+    background: transparent;
+    padding: 80px 0;
+    margin-top: 60px;
+    text-align: center;
+}
+
+.interactive-3d-grid {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+.interactive-3d-text-column {
+    flex: 0 0 45%;
+    max-width: 45%;
+    text-align: left;
+}
+
+.full-width-model {
+    flex: 1;
+    height: 500px;
+    background: #e9ecef;
+    border-radius: 15px;
+    border: 2px solid var(--border-light);
+    margin-top: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.full-width-model .placeholder-text p {
+    font-style: italic;
+    color: #888;
+    font-size: 1.2em;
+    margin-bottom: 20px;
+}
+
+/* ========================================= */
+/* 5. UTILITY / OTHER ELEMENTS               */
+/* ========================================= */
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 900;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 6px var(--shadow-medium);
+    cursor: pointer;
+    background: var(--button-gradient);
+    color: var(--text-light);
+}
+
+.primary-btn {
+    background: var(--button-gradient);
+    border: none;
+}
+
+.primary-btn:hover {
+    background-color: var(--button-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 10px var(--shadow-medium);
+}
+
+.secondary-btn {
+    background-color: var(--card-bg);
+    /* Use white */
+    color: var(--primary-green);
+    border: 2px solid var(--primary-green);
+}
+
+.secondary-btn:hover {
+    background-color: var(--light-green);
+    color: var(--text-light);
+    border-color: var(--light-green);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 10px var(--shadow-medium);
+}
+
+.secondary-btn,
+.secondary-btn:hover,
+.secondary-btn:active {
+    color: #ffffff !important;
+}
+
+/* Section Headers & Text Utility */
+.section-header {
+    text-align: left;
+    margin-bottom: 50px;
+    max-width: 500px;
+}
+
+.section-header h3 {
+    font-size: 2.5em;
+    color: white;
+    margin-bottom: 10px;
+    font-weight: 700;
+    text-shadow:
+        1px 1px 0 #002D62,
+        /* Dark Blue outline */
+        -1px -1px 0 #002D62,
+        1px -1px 0 #002D62,
+        -1px 1px 0 #002D62,
+        /* Malambot na itim na anino sa ilalim */
+        0 0 1px rgba(255, 255, 255, 0.5);
+    /* Dagdag na kaunting shadow */
+}
+
+.section-header p {
+    font-size: 1.0em;
+    font-weight: 200;
+    max-width: none;
+    margin: 0;
+    /* NEW: Dark Green para mas bumagay sa color scheme */
+    color: #00665b;
+    /* NEW: Tanggalin ang text shadow na ginamit natin kanina */
+    text-shadow: none;
+}
+
+/* 3D Model Styling */
+.model-container {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.model-container canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+
+/* ========================================= */
+/* 6. MEDIA QUERIES / RESPONSIVENESS         */
+/* ========================================= */
+@media (max-width: 992px) {
+    .hero-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-section .text-content,
+    .hero-section .image-content {
+        max-width: 100%;
+    }
+
+    .hero-section .image-content {
+        margin-top: 40px;
+        height: 350px;
+        transform: perspective(1000px) rotateY(0deg);
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .logo h1 {
+        font-size: 1.5em;
+    }
+
+    .hero-section h2 {
+        font-size: 2.5em;
+    }
+
+    .full-width-model {
+        height: 400px;
+    }
+
+    .services-grid-wrapper,
+    .interactive-3d-grid {
+        flex-direction: column;
+        gap: 60px;
+    }
+
+    .services-text-column,
+    .interactive-3d-text-column {
+        flex: 0 0 100%;
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .service-item {
+        text-align: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .logo h1 {
+        display: none;
+    }
+
+    .navbar {
+        justify-content: center;
+    }
+
+    .hero-section {
+        padding: 60px 0;
+        border-bottom-left-radius: 30px;
+        border-bottom-right-radius: 30px;
+        margin-bottom: -30px;
+    }
+
+    .hero-section h2 {
+        font-size: 2em;
+    }
+
+    .hero-section p {
+        font-size: 1em;
+
+        color: #ffffff !important;
+        /* MAKE IT WHITE */
+        text-shadow: 0px 3px 6px rgba(0, 0, 0, 0.8);
+        /* optional para visible pa rin */
+
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.9em;
+    }
+
+    .section-header h3 {
+        font-size: 2em;
+    }
+
+    .hero-section .image-content {
+        height: 300px;
+    }
+
+    .full-width-model {
+        height: 350px;
+    }
+    
+    .services-text-column {
+        text-align: center;
+        padding: 0 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo img {
+        height: 40px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .hero-section .image-content {
+        height: 250px;
+    }
+
+    .full-width-model {
+        height: 250px;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+}

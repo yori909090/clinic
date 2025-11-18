@@ -1,0 +1,538 @@
+/* ========================================= */
+/* 1. CSS VARIABLES / ROOT (Kung ginagamit mo, dapat nandito) */
+/* ========================================= */
+:root {
+    --main-gradient: radial-gradient(circle at center, #dbffc1, #6d9f8c);
+    --text-dark: #333;
+    --text-light: #ffffff;
+    --button-hover: #4CAF50;
+    --shadow-light: rgba(0, 0, 0, 0.8);
+    --shadow-medium: rgba(0, 0, 0, 0.1);
+    --card-bg: #fdfdfd;
+    --border-light: #C0C0C0;
+    --button-gradient: linear-gradient(180deg, #93da97, #00665b);
+}
+
+/* ========================================= */
+/* 2. GLOBAL / BASE STYLES                   */
+/* ========================================= 
+
+/* General Body and Font Setup */
+/* ========================================= */
+/* 2. GLOBAL / BASE STYLES                 */
+/* ========================================= */
+html {
+    height: 100%; /* Changed to 100% to allow background to fill entire document height */
+}
+
+/* General Body and Font Setup */
+body {
+    font-family: 'Poppins', sans-serif;
+    /* Remove background-color: #f4fdd3; */
+    margin: 0;
+    padding-top: 80px; /* Keep this to push content below the fixed header */
+    padding-bottom: 0;
+
+    background-image: url('bg.jpg'); /* Ensure this path is correct */
+    background-color: #e0f2f1; /* Fallback color */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center center;
+}
+
+/* ========================================= */
+/* 3. HEADER & NAVIGATION                    */
+/* ========================================= */
+
+/* Header Wrapper */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: radial-gradient(circle at center, #93da97 0%, #007c6c 100%);
+    padding: 10px 20px;
+    color: white;
+    box-shadow: 0 4px 8px var(--shadow-medium);
+    z-index: 1000;
+    transform: translateY(0);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;
+}
+
+/* Header Background: Dark teal gradient (kung ginagamit ito) */
+.header-bg {
+    background-color: #043C3A;
+    background-image: linear-gradient(to right, #007c6c 0%, #93da97 50%, #007c6c);
+}
+
+.header-hidden {
+    transform: translateY(-100px);
+    box-shadow: none;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 50px;
+    margin-right: 10px;
+    border-radius: 50%;
+}
+
+.logo h1 {
+    font-size: 1.8em;
+    color: #e8ffd7;
+    font-weight: 700;
+    white-space: nowrap;
+    text-shadow: 0px 3px 6px rgba(0, 0, 0, 0.85);
+}
+
+/* Hamburger Menu */
+.hamburger-menu {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.hamburger-menu span {
+    height: 2px;
+    width: 25px;
+    background-color: white;
+    margin: 4px 0;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+/* NAV SIDEBAR (Final Version) */
+.nav-dropdown {
+    position: fixed;
+    top: 0;
+    height: 100vh;
+    z-index: 2000;
+    width: 300px;
+    background: rgba(49, 76, 54, 0.85);
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(8px);
+    right: -300px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.nav-dropdown.open {
+    transform: translateX(-300px);
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+}
+
+.nav-dropdown-inner {
+    padding: 2;
+    color: #f0f0f0;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.nav-dropdown-inner ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-dropdown-inner ul li {
+    margin: 0;
+    border-bottom: 3px solid white;
+}
+
+.nav-dropdown-inner ul li a {
+    display: block;
+    text-decoration: none;
+    color: #f0f0f0;
+    padding: 25px 30px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    transition: background 0.2s ease;
+}
+
+.nav-dropdown-inner ul li:first-child a {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    color: #ffffff;
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+.nav-dropdown-inner ul li:first-child a::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: white;
+    box-shadow: 0 -7px 0 white, 0 7px 0 white;
+}
+
+.nav-dropdown-inner ul li a:hover {
+    background: #007c6c;
+    color: #ffffff;
+}
+
+.nav-dropdown-inner ul li:first-child a:hover {
+    background: #3e5f44;
+    color: #ffffff;
+}
+
+.nav-dropdown-inner ul li:first-child a:hover::before {
+    background: white;
+    box-shadow: 0 -7px 0 white, 0 7px 0 white;
+}
+
+/* Sidebar Navigation - UPDATED STYLES FOR SEMI-TRANSPARENT LOOK */
+.sidebar {
+    transition: transform 0.3s ease-in-out;
+    transform: translateX(100%);
+    /* Gagamit ng RGBA para sa transparency: Dark Green/Teal na may 85% opacity */
+    background-color: rgba(49, 105, 75, 0.85); 
+    box-shadow: 0 15px rgba(0, 0, 0, 0.5);
+    padding: 0;
+}
+.sidebar.open {
+    transform: translateX(0);
+}
+
+
+/* Menu Item Styling */
+.menu-item {
+    color: #C8E4A7; /* Light text color */
+    border-bottom: 2px solid rgba(200, 228, 167, 0.5); /* Light green separator */
+    transition: background-color 0.2s;
+    
+    /* ADJUSTMENT 10: Pinaliit pa ang padding ng menu item */
+    padding: 0.6rem 0.9rem; 
+    
+    /* ADJUSTMENT 11: Pinaliit ang font size */
+    font-size: 0.9rem; 
+    
+    font-weight: 600; 
+    display: flex;
+    align-items: center;
+}
+
+
+.menu-item:hover {
+    background-color: rgba(8, 85, 81, 0.9); 
+}
+
+
+/* ========================================= */
+/* 4. DASHBOARD SECTIONS & COMPONENTS        */
+/* ========================================= */
+
+/* Main Data Gradient: Table at main container */
+.main-gradient-bg {
+    background:linear-gradient(to right, #007c6c 0%, #93da97 50%, #007c6c);
+    position: relative;
+    overflow: hidden;
+    
+    /* FIX: Inalis ang padding-top para ang body padding ang magdala ng clearance. */
+    padding-top: 0; 
+    
+    /* ADJUSTMENT 5: Bawasan ang padding sa baba (Para mas compact) */
+    padding-bottom: 10px; 
+}
+
+
+/* Center glow effect*/
+.main-gradient-bg::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 150%;
+    height: 150%;
+    background: radial-gradient(circle, rgba(160, 255, 190, 0.1) 0%, transparent 70%);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+
+/* 3. KPI Card Gradient (BOXES) */
+/* FIX 6: Paliitin ang content/boxes sa itaas (KPI/RECENT VISITS BOXES) */
+.card-bg {
+    background-color: #00665D;
+    background-image:linear-gradient(to right, #007c6c 0%, #93da97 50%, #007c6c);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    
+    /* Bawasan ang padding sa loob ng boxes para lumiit ang taas at gilid */
+    padding: 10px 15px !important; /* In-override ang p-4 md:p-6 ng Tailwind */
+}
+
+/* FIX 7: Paliitin ang text sa loob ng boxes */
+.card-bg p.text-lg {
+    font-size: 0.9rem; /* Pinaliit ang title text (Total Visits, etc.) */
+    margin-bottom: 0.2rem !important;
+}
+
+.card-bg p.text-5xl {
+    font-size: 2.5rem; /* Pinaliit ang number text (0) */
+}
+
+
+/* 4. Highlight Text: for numbers and table headers */
+.text-clinic-light {
+    color: #f4fdd3; /* Faded light green/yellow */
+}
+
+
+/* Table Grid and Lines (Ito ang contents ng "Recent Clinic Visits" table) */
+.table-grid {
+    border-collapse: collapse;
+}
+.table-grid th, .table-grid td {
+    border: 1px solid rgba(255, 255, 255, 0.5); 
+    color: #f4fdd3; 
+    position: relative;
+    z-index: 2;
+    
+    /* ADJUSTMENT 8: Pinaliit pa ang padding ng table cells (Mas compact) */
+    padding: 0.15rem 0.3rem; 
+    
+    /* ADJUSTMENT 9: Pinaliit pa ang font size ng table (Mas compact at professional) */
+    font-size: 0.7rem; 
+}
+
+
+/* ========================================= */
+/* 5. MEDIA QUERIES / RESPONSIVENESS         */
+/* ========================================= */
+@media (max-width: 768px) {
+    .logo h1 {
+        display: none; /* Tinatago ang text logo sa maliit na screen */
+    }
+
+    .navbar {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo img {
+        height: 40px;
+    }
+
+    .nav-dropdown {
+        width: 280px;
+        right: -280px;
+    }
+
+    .nav-dropdown.open {
+        transform: translateX(-280px);
+    }
+}
+
+
+/* ========================================= */
+/* 3. MAIN APPOINTMENT FORM LAYOUT 
+/* ========================================= */
+
+.main-appointment {
+    /* Existing properties remain */
+    width: 1100px;
+    max-width: 96vw; /* Keep this max-width from your original CSS for responsiveness */
+    background: linear-gradient(90deg, rgba(147, 218, 151, 0.8) 0%, rgba(0, 124, 108, 0.8) 100%);
+    border-radius: 22px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid rgb(255, 255, 255);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+
+    /* RE-ADD THESE MARGINS TO POSITION IT LIKE THE REFERENCE IMAGE */
+    margin-top: 40px; /* Space from the bottom of the header */
+    margin-bottom: 40px; /* Space below the box */
+    margin-left: auto;   /* Centers the box horizontally */
+    margin-right: auto;  /* Centers the box horizontally */
+}
+
+/* Dito nilagay ang Flexbox layout para magtabi ang dalawang panel */
+.inner-content-wrapper { 
+    display: flex;
+    gap: 28px;
+}
+
+/* LEFT CTA PANEL */
+.left-cta-section {
+    flex: 1;
+    padding: 35px;
+    border-radius: 18px;
+    min-height: 420px;
+    position: relative;
+    /* Inalis ang background color para mag-shine through ang main-appointment background */
+}
+
+/* BOOK NOW */
+.cta {
+    display: inline-block;
+    background: linear-gradient(180deg, var(--color-secondary) 0%, var(--color-primary) 85%);
+    color: var(--color-text-light);
+    padding: 5px 20px;
+    border-radius: 18px;
+    font-size: 15px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(2, 12, 3, 0.87);
+    letter-spacing: 1px;
+    box-shadow: 0 6px 18px rgba(20, 70, 50, 0.18);
+}
+
+h2 {
+    font-size: 38px;
+    margin: 6px 0 14px;
+    color: var(--color-text-light);
+    text-shadow: 2px 2px 4px rgba(2, 12, 3, 0.87);
+    font-weight: bolder;
+}
+
+p.lead {
+    color: var(--color-text-light);
+    line-height: 1.6;
+    text-shadow: 2px 2px 5px rgba(2, 12, 3, 0.87);
+    max-width: 420px;
+    font-size: 15px;
+    font-weight: 400;
+}
+
+
+/* RIGHT FORM PANEL */
+.right-form-section {
+    width: 420px;
+    background: rgba(255, 255, 255, 0.2); /* Naglagay ng semi-transparent background */
+    padding: 26px;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+
+/* ========================================= */
+/* 4. FORM STYLES
+/* ========================================= */
+
+.form-row {
+    margin-bottom: 20px; /* Dinagdagan ang space */
+}
+
+label {
+    display: block;
+    text-shadow: 2px 2px 4px #000000;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--color-text-light);
+}
+
+input[type="text"],
+input[type="email"],
+.select-like {
+    width: 95%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: none;
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--color-text-dark);
+    font-size: 15px;
+    outline: none;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.02);
+}
+
+/* READONLY SCHEDULE BOX */
+.select-like {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* CALENDAR BUTTON */
+.calendar-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #ffffff, #f1f1f1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border: none;
+}
+
+.calendar-btn svg {
+    width: 20px;
+    height: 20px;
+    opacity: 0.9;
+}
+
+/* HELP TEXT */
+.help {
+    font-size: 14px; /* Ginawang mas maliit */
+    text-shadow: 2px 2px 4px #000000;
+    color: var(--color-text-light);
+    margin-top: 15px;
+}
+
+/* ========================================= */
+/* 5. RESPONSIVE & MEDIA QUERIES 
+/* ========================================= */
+
+@media (max-width: 900px) {
+    .inner-content-wrapper {
+        flex-direction: column;
+    }
+    .right-form-section {
+        width: 100%;
+    }
+    .main-appointment {
+        width: 95%; /* Keep this for smaller screens */
+        max-width: 95vw; /* Ensure it doesn't get too wide on small screens */
+        margin-top: 20px; /* Adjust for smaller screens */
+        padding: 20px;
+        margin-bottom: 20px; /* Adjust for smaller screens */
+    }
+    .left-cta-section {
+        padding: 10px;
+        min-height: unset;
+    }
+}
+
+/* Media Queries for Navigation (Hindi na binago) */
+@media (max-width: 768px) {
+    .logo h1 {
+        display: none; 
+    }
+
+    .navbar {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo img {
+        height: 40px;
+    }
+
+    .nav-dropdown {
+        width: 280px;
+        right: -280px;
+    }
+
+    .nav-dropdown.open {
+        transform: translateX(-280px);
+    }
+}

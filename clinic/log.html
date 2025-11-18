@@ -1,0 +1,100 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universidad De Manila Clinic</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="log.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <img src="udm.jpeg" alt="UDM Logo">
+                    <h1>Universidad De Manila Clinic</h1>
+                </div>
+                <div class="hamburger-menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+
+            <div id="navDropdown" class="nav-dropdown" aria-hidden="true">
+                <div class="nav-dropdown-inner">
+
+                    <ul>
+                        <li><a href="index.html">Homepage</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Appointments</a></li>
+                        <li><a href="#">Announcements</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="login.html" id="loginNav">Login</a></li>
+
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <section class="clinic-section">
+        <main class="clinic-grid">
+            <div class="clinic-card">
+                <div class="card-icon">
+                    <img src="1000059474.png" alt="General Consultation">
+                </div>
+                <p>General Consultation</p>
+            </div>
+
+            <div class="clinic-card">
+                <div class="card-icon">
+                    <img src="1000059482.png" alt="Health Education">
+                </div>
+                <p>Health Education</p>
+            </div>
+
+            <div class="clinic-card">
+                <div class="card-icon">
+                    <img src="1000059483.png" alt="Announcements">
+                </div>
+                <p>Announcements</p>
+            </div>
+
+            <a href="dashboard.html" class="clinic-card">
+                <div class="card-icon">
+                    <img src="1000059484.png" alt="Dashboard">
+                </div>
+                <p>Dashboard</p>
+            </a>
+
+            <a href="profile.html" class="clinic-card">
+                <div class="card-icon">
+                    <img src="1000059485.png" alt="Profile">
+                </div>
+                <p>Profile</p>
+            </a>
+            
+            <a href="login.html" class="clinic-card">
+                <div class="card-icon">
+                    <img src="1000059486.png" alt="Log Out">
+                </div>
+                <p>Log Out</p>
+            </a>
+        </main>
+    </section>
+
+    <h2 class="advice-title">OUR CLINIC ADVICES!</h2>
+    
+    <div id="statusModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <p id="modalMessage">You are already logged in!</p>
+        </div>
+    </div>
+    
+    <script src="main.js"></script>
+    <script src="login.js"></script>
+</body>

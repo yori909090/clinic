@@ -1,0 +1,116 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universidad De Manila Clinic - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+        
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="min-h-screen">
+
+
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <img src="udm.jpeg" alt="UDM Logo">
+                    <h1>Universidad De Manila Clinic</h1>
+                </div>
+                <div class="hamburger-menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+
+            <div id="navDropdown" class="nav-dropdown" aria-hidden="true">
+                <div class="nav-dropdown-inner">
+
+                    <ul>
+                        <li><a href="index.html">Homepage</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Appointments</a></li>
+                        <li><a href="#">Announcements</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="login.html" id="loginNav">Login</a></li>
+
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="px-4 md:px-8 pt-6 pb-8">
+        
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-10">
+            
+            <div class="card-bg rounded-2xl p-4 md:p-6 text-center text-yellow-100 shadow-xl border border-opacity-30 border-green-200">
+                <p class="text-lg font-semibold mb-2 opacity-90">Total Visits</p>
+                <p class="text-5xl font-extrabold text-clinic-light">0</p>
+            </div>
+
+
+            <div class="card-bg rounded-2xl p-4 md:p-6 text-center text-yellow-100 shadow-xl border border-opacity-30 border-green-200">
+                <p class="text-lg font-semibold mb-2 opacity-90">Medication Given</p>
+                <p class="text-5xl font-extrabold text-clinic-light">0</p>
+            </div>
+
+
+            <div class="card-bg rounded-2xl p-4 md:p-6 text-center text-yellow-100 shadow-xl border border-opacity-30 border-green-200">
+                <p class="text-lg font-semibold mb-2 opacity-90">Sent Home</p>
+                <p class="text-5xl font-extrabold text-clinic-light">0</p>
+            </div>
+
+
+            <div class="card-bg rounded-2xl p-4 md:p-6 text-center text-yellow-100 shadow-xl border border-opacity-30 border-green-200">
+                <p class="text-lg font-semibold mb-2 opacity-90">Returned to Class</p>
+                <p class="text-5xl font-extrabold text-clinic-light">0</p>
+            </div>
+        </section>
+
+
+        <section class="main-gradient-bg rounded-2xl p-2 md:p-4 shadow-2xl border-4 border-white border-opacity-30">
+            
+            <h2 class="text-xl md:text-2xl font-extrabold text-yellow-100 text-center py-3 mb-2 uppercase tracking-wider bg-opacity-10  rounded-lg">
+                RECENT CLINIC VISITS
+            </h2>
+            
+            <div class="overflow-x-auto">
+                <table class="table-grid w-full text-sm md:text-base text-center">
+                    <thead>
+                        <tr class="bg-black bg-opacity-20 font-extrabold text-clinic-light uppercase">
+                            <th class="p-3 w-1/12">DATE</th>
+                            <th class="p-3 w-3/12">STUDENT</th>
+                            <th class="p-3 w-2/12">YR LEVEL</th>
+                            <th class="p-3 w-2/12">REASON</th>
+                            <th class="p-3 w-2/12">TREATMENT</th>
+                            <th class="p-3 w-2/12">OUTCOME</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr>
+                        <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr>
+                        <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr>
+                        <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr>
+                        <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr>
+                        <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr>
+                        <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr>
+                        <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr>
+                        <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr>
+                        <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+        </section>
+
+
+    </div>
+    
+    <script src="main.js"></script>
+    <script src="login.js"></script> 
+</body>
